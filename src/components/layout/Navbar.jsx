@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { useActiveSection } from '@/hooks/useActiveSection';
+import { useTheme } from '@/hooks/useTheme';
 import { Button, Container } from '@/components/ui';
 import './Navbar.css';
 
@@ -33,6 +34,7 @@ function scrollToSection(href) {
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   const sectionIds = useMemo(
     () => portfolioData.navigation.map((item) => item.id),
@@ -40,6 +42,7 @@ export function Navbar() {
   );
   const activeSection = useActiveSection(sectionIds, 'home');
   const brandLabel = portfolioData.personal.name.trim();
+  const isDark = theme === 'dark';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -76,6 +79,10 @@ export function Navbar() {
     }
   };
 
+  const themeToggleLabel = isDark
+    ? 'Switch to light theme'
+    : 'Switch to dark theme';
+
   return (
     <header
       className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`.trim()}
@@ -111,6 +118,16 @@ export function Navbar() {
         </nav>
 
         <div className="site-header__actions">
+          <button
+            type="button"
+            className="site-header__icon-btn"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+          >
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
+
           <Button
             as="a"
             href="#contact"
@@ -123,16 +140,28 @@ export function Navbar() {
           </Button>
         </div>
 
-        <button
-          type="button"
-          className="site-header__toggle"
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-        </button>
+        <div className="site-header__mobile-controls">
+          <button
+            type="button"
+            className="site-header__icon-btn"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+          >
+            {isDark ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+
+          <button
+            type="button"
+            className="site-header__icon-btn"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          </button>
+        </div>
       </Container>
 
       {mobileOpen ? (

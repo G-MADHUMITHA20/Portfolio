@@ -16,13 +16,9 @@ export function EducationSection() {
     >
       <Container>
         <header
-          className={`edu-header reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <div className="edu-header__title-group">
-            <span className="edu-header__index">{education.index}</span>
-            <h2 className="edu-header__title">{education.heading}</h2>
-          </div>
-          <p className="edu-header__description">{education.description}</p>
+          <h2 className="section-heading__title">{education.heading}</h2>
         </header>
 
         <div className="edu-timeline">
@@ -77,7 +73,7 @@ export function EducationSection() {
                             display: 'inline',
                             verticalAlign: '-2px',
                             marginRight: 'var(--space-2)',
-                            color: 'var(--color-accent)',
+                            color: 'var(--color-accent-text)',
                           }}
                         />
                         {entry.credential}

@@ -34,7 +34,6 @@ export function SkillsSection() {
         <header
           className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <span className="section-heading__index">{skills.index}</span>
           <h2 className="section-heading__title">{skills.heading}</h2>
         </header>
 
@@ -47,10 +46,7 @@ export function SkillsSection() {
             return (
               <article key={category.id} className="skills-cell">
                 <header className="skills-cell__header">
-                  <div className="skills-cell__title-group">
-                    <span className="skills-cell__index">{category.index}</span>
-                    <h3 className="skills-cell__title">{category.title}</h3>
-                  </div>
+                  <h3 className="skills-cell__title">{category.title}</h3>
                   <Icon
                     size={16}
                     strokeWidth={1.75}

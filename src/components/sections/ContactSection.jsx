@@ -134,7 +134,6 @@ export function ContactSection() {
         <header
           className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <span className="section-heading__index">{contactSection.index}</span>
           <h2 className="section-heading__title">{contactSection.heading}</h2>
         </header>
 

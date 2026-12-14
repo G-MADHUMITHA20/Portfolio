@@ -27,7 +27,6 @@ export function ResumeSection() {
         <header
           className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <span className="section-heading__index">{resumeSection.index}</span>
           <h2 className="section-heading__title">{resumeSection.heading}</h2>
         </header>
 

@@ -51,10 +51,7 @@ export function ProjectModal({ project, onClose }) {
       <div className="project-modal">
         <header className="project-modal__header">
           <div>
-            <div className="project-modal__eyebrow">
-              <span className="project-modal__index">{project.index}</span>
-              <span className="project-modal__subtitle">{project.subtitle}</span>
-            </div>
+            <p className="project-modal__subtitle">{project.subtitle}</p>
             <h3 id="project-modal-title" className="project-modal__title">
               {project.name}
             </h3>

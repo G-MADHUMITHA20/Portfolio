@@ -1,62 +1,89 @@
 /* ==========================================================================
-   Design Tokens — Editorial Dark Developer Portfolio
+   Design Tokens — Dual-Theme Editorial Developer Portfolio
    ========================================================================== */
 
 :root {
-  /* Palette: Backgrounds & Surfaces */
+  /* Dark Theme (Default) */
   --color-bg-primary: #0d0e11;
   --color-bg-elevated: #13151a;
   --color-bg-surface: #181a20;
   --color-bg-surface-hover: #1e2128;
   --color-bg-inset: #090a0d;
 
-  /* Palette: Borders */
+  /* Chrome & Overlays */
+  --color-header-bg: rgba(13, 14, 17, 0.82);
+  --color-header-bg-scrolled: rgba(13, 14, 17, 0.95);
+  --color-mobile-menu-bg: rgba(19, 21, 26, 0.98);
+  --color-modal-backdrop: rgba(9, 10, 13, 0.84);
+
+  /* Borders */
   --color-border-subtle: rgba(255, 255, 255, 0.08);
   --color-border-default: rgba(255, 255, 255, 0.13);
-  --color-border-strong: rgba(255, 255, 255, 0.22);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
 
-  /* Palette: Text Hierarchy */
+  /* Text Hierarchy */
   --color-text-primary: #f2f0ea;
-  --color-text-secondary: #9a9da6;
-  --color-text-muted: #686c76;
+  --color-text-secondary: #a1a5ae;
+  --color-text-muted: #767b86;
 
-  /* Palette: Warm Coral-Orange Accent */
+  /* Warm Coral-Orange Accent */
   --color-accent: #ff6b4a;
   --color-accent-hover: #ff7f63;
   --color-accent-pressed: #e55838;
-  --color-accent-soft: rgba(255, 107, 74, 0.11);
-  --color-accent-border: rgba(255, 107, 74, 0.34);
+  --color-accent-text: #ff6b4a;
+  --color-accent-soft: rgba(255, 107, 74, 0.12);
+  --color-accent-border: rgba(255, 107, 74, 0.35);
   --color-text-on-accent: #0d0e11;
 
-  /* Palette: Semantic Indicators */
+  /* Semantic Status Colors */
   --color-status-success: #4ade80;
   --color-status-success-soft: rgba(74, 222, 128, 0.12);
+  --color-status-success-border: rgba(74, 222, 128, 0.35);
+  --color-status-success-text: #bbf7d0;
 
-  /* Typography Families */
+  --color-status-error: #f87171;
+  --color-status-error-soft: rgba(248, 113, 113, 0.12);
+  --color-status-error-border: rgba(248, 113, 113, 0.4);
+  --color-status-error-text: #fecaca;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  /* Semantic Theme Aliases */
+  --bg-primary: var(--color-bg-primary);
+  --bg-secondary: var(--color-bg-elevated);
+  --surface: var(--color-bg-surface);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --accent: var(--color-accent);
+  --border: var(--color-border-default);
+  --shadow: var(--shadow-sm);
+
+  /* Consistent Typography Family */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-editorial: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Typography Scale (disciplined editorial hierarchy) */
+  /* Typography Scale */
   --text-xs: 0.75rem;      /* 12px */
   --text-sm: 0.875rem;     /* 14px */
   --text-base: 1rem;       /* 16px */
-  --text-md: 1.125rem;     /* 18px */
-  --text-lg: 1.25rem;      /* 20px */
-  --text-xl: 1.5rem;       /* 24px */
-  --text-2xl: clamp(1.625rem, 2.4vw, 2.125rem); /* 26px - 34px */
-  --text-display: clamp(2.125rem, 4vw, 3.25rem); /* 34px - 52px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.1875rem;    /* 19px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: clamp(1.625rem, 2.6vw, 2.125rem); /* 26px - 34px */
+  --text-display: clamp(2rem, 3.8vw, 3rem);     /* 32px - 48px */
 
   /* Line Heights & Letter Spacing */
-  --leading-tight: 1.12;
-  --leading-snug: 1.3;
+  --leading-tight: 1.15;
+  --leading-snug: 1.32;
   --leading-normal: 1.6;
-  --leading-relaxed: 1.72;
+  --leading-relaxed: 1.7;
 
   --tracking-tight: -0.025em;
   --tracking-normal: -0.005em;
-  --tracking-wide: 0.08em;
-  --tracking-wider: 0.14em;
+  --tracking-wide: 0.06em;
+  --tracking-wider: 0.12em;
 
   /* Spacing Scale */
   --space-1: 0.25rem;   /* 4px */
@@ -78,23 +105,18 @@
   --container-gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-height: 68px;
 
-  /* Crisp Editorial Radii (restrained, avoids bubbly cards) */
+  /* Crisp Radii */
   --radius-none: 0px;
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 8px;
   --radius-pill: 9999px;
-
-  /* Subtle Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
-  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.5);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
-  --duration-base: 220ms;
-  --duration-slow: 400ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
 
   /* Layering */
   --z-base: 1;
@@ -103,10 +125,46 @@
   --z-modal: 60;
 }
 
-/* Breakpoints reference (used in media queries):
-   - Mobile:  < 640px
-   - Tablet:  >= 640px (sm) / >= 768px (md)
-   - Desktop: >= 1024px (lg)
-   - Wide:    >= 1280px (xl)
-*/
+/* Light Theme */
+:root[data-theme='light'] {
+  --color-bg-primary: #faf9f6;
+  --color-bg-elevated: #ffffff;
+  --color-bg-surface: #f2f0eb;
+  --color-bg-surface-hover: #e9e6df;
+  --color-bg-inset: #f4f2ed;
 
+  --color-header-bg: rgba(250, 249, 246, 0.86);
+  --color-header-bg-scrolled: rgba(250, 249, 246, 0.96);
+  --color-mobile-menu-bg: rgba(255, 255, 255, 0.98);
+  --color-modal-backdrop: rgba(20, 21, 25, 0.52);
+
+  --color-border-subtle: rgba(20, 21, 25, 0.1);
+  --color-border-default: rgba(20, 21, 25, 0.16);
+  --color-border-strong: rgba(20, 21, 25, 0.28);
+
+  --color-text-primary: #141519;
+  --color-text-secondary: #4a4e58;
+  --color-text-muted: #666a75;
+
+  --color-accent: #e05435;
+  --color-accent-hover: #cc472a;
+  --color-accent-pressed: #b63b20;
+  --color-accent-text: #c74326;
+  --color-accent-soft: rgba(224, 84, 53, 0.1);
+  --color-accent-border: rgba(224, 84, 53, 0.35);
+  --color-text-on-accent: #ffffff;
+
+  --color-status-success: #16a34a;
+  --color-status-success-soft: rgba(22, 163, 74, 0.1);
+  --color-status-success-border: rgba(22, 163, 74, 0.35);
+  --color-status-success-text: #166534;
+
+  --color-status-error: #dc2626;
+  --color-status-error-soft: rgba(220, 38, 38, 0.08);
+  --color-status-error-border: rgba(220, 38, 38, 0.35);
+  --color-status-error-text: #991b1b;
+
+  --shadow-sm: 0 1px 3px rgba(20, 21, 25, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 21, 25, 0.08);
+  --shadow-elevated: 0 20px 44px rgba(20, 21, 25, 0.14);
+}

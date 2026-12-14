@@ -23,9 +23,6 @@ export function ActivitiesSection() {
         <header
           className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <span className="section-heading__index">
-            {activitiesSection.index}
-          </span>
           <h2 className="section-heading__title">
             {activitiesSection.heading}
           </h2>
@@ -47,17 +44,16 @@ export function ActivitiesSection() {
                 className="activity-card"
               >
                 <div className="activity-card__top">
-                  <span className="activity-card__index">{entry.index}</span>
+                  <div>
+                    <h3 className="activity-card__role">{entry.role}</h3>
+                    <p className="activity-card__context">{entry.context}</p>
+                  </div>
                   <Icon
-                    size={16}
+                    size={17}
                     strokeWidth={1.75}
                     className="activity-card__icon"
                     aria-hidden="true"
                   />
-                </div>
-                <div>
-                  <h3 className="activity-card__role">{entry.role}</h3>
-                  <p className="activity-card__context">{entry.context}</p>
                 </div>
                 <p className="activity-card__summary">{entry.summary}</p>
               </Surface>

@@ -29,13 +29,10 @@ export function ExperienceSection() {
     >
       <Container>
         <header
-          className={`exp-header reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <div className="exp-header__title-group">
-            <span className="exp-header__index">{experience.index}</span>
-            <h2 className="exp-header__title">{experience.heading}</h2>
-          </div>
-          <span className="exp-header__subtitle">{experience.subtitle}</span>
+          <h2 className="section-heading__title">{experience.heading}</h2>
+          <span className="section-heading__tag">{experience.subtitle}</span>
         </header>
 
         <div className="exp-timeline">

@@ -2,61 +2,16 @@
   border-top: 1px solid var(--color-border-subtle);
 }
 
-.edu-header {
-  display: grid;
-  gap: var(--space-3);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--color-border-subtle);
-  margin-bottom: var(--space-8);
-}
-
-@media (min-width: 768px) {
-  .edu-header {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: var(--space-6);
-  }
-}
-
-.edu-header__title-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-4);
-}
-
-.edu-header__index {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-accent);
-  letter-spacing: var(--tracking-wider);
-}
-
-.edu-header__title {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 600;
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tight);
-  color: var(--color-text-primary);
-}
-
-.edu-header__description {
-  max-width: 48ch;
-  font-size: var(--text-sm);
-  line-height: var(--leading-normal);
-  color: var(--color-text-secondary);
-}
-
 .edu-timeline {
   position: relative;
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-6);
   padding-left: var(--space-6);
 }
 
 @media (min-width: 768px) {
   .edu-timeline {
-    padding-left: var(--space-10);
+    padding-left: var(--space-8);
   }
 }
 
@@ -72,6 +27,7 @@
 
 .edu-item {
   position: relative;
+  min-width: 0;
 }
 
 .edu-item__node {
@@ -87,7 +43,7 @@
 
 @media (min-width: 768px) {
   .edu-item__node {
-    left: calc(-1 * var(--space-10));
+    left: calc(-1 * var(--space-8));
   }
 }
 
@@ -122,9 +78,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 
@@ -139,15 +94,14 @@
 }
 
 .edu-card__score-label {
-  font-family: var(--font-mono);
   font-size: 0.7rem;
+  font-weight: 600;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .edu-card__score-value {
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-text-primary);
@@ -204,7 +158,6 @@
 }
 
 .edu-milestone__year {
-  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
   padding: 2px var(--space-2);
@@ -214,8 +167,7 @@
 }
 
 .edu-milestone__score {
-  font-family: var(--font-mono);
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }

@@ -24,7 +24,7 @@ export function HeroSection() {
   return (
     <section id="home" className="hero-section">
       <Container className="hero-grid">
-        <div className="animate-fade-up">
+        <div className="hero-content animate-fade-up">
           <Badge variant="status" dot>
             {profile.availability}
           </Badge>
@@ -32,19 +32,14 @@ export function HeroSection() {
           <h1 className="hero-title">
             {displayName ? (
               <>
-                Hi, I&apos;m{' '}
-                <span className="hero-title__name">{displayName}</span> —{' '}
-                <span className="editorial-serif">aspiring</span> Full Stack
-                Developer.
+                Hi, I am <span className="hero-title__name">{displayName}</span>
               </>
             ) : (
-              <>
-                Computer Science student &amp;{' '}
-                <span className="editorial-serif">aspiring</span> Full Stack
-                Developer.
-              </>
+              'Welcome'
             )}
           </h1>
+
+          <p className="hero-role">{profile.role}</p>
 
           <p className="hero-description">{hero.description}</p>
 

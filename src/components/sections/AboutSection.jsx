@@ -27,9 +27,8 @@ export function AboutSection() {
   return (
     <section id="about" className="section">
       <Container>
-        <header className="about-header">
-          <span className="about-header__index">{about.index}</span>
-          <h2 className="about-header__title">{about.heading}</h2>
+        <header className="section-heading">
+          <h2 className="section-heading__title">{about.heading}</h2>
         </header>
 
         <div className="about-layout">
@@ -84,10 +83,9 @@ export function AboutSection() {
               const Icon = PILLAR_ICONS[pillar.icon] || Layers;
               return (
                 <article key={pillar.index} className="about-pillar">
-                  <div className="about-pillar__top">
-                    <span className="about-pillar__index">{pillar.index}</span>
+                  <div className="about-pillar__icon-wrap">
                     <Icon
-                      size={17}
+                      size={18}
                       strokeWidth={1.75}
                       className="about-pillar__icon"
                       aria-hidden="true"

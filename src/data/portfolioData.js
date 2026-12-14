@@ -54,12 +54,11 @@ export const portfolioData = {
   },
 
   about: {
-    index: '01',
     heading: 'About Me',
     leadStatementSuffix:
       'a Computer Science and Engineering student at Sri Sairam Institute of Technology, focused on software development and building practical applications that solve real problems.',
     paragraphs: [
-      'My academic foundation in Computer Science shapes how I approach software—combining structured problem-solving with hands-on full-stack development experience across user interfaces, backend logic, and data workflows.',
+      'My academic foundation in Computer Science shapes how I approach software, combining structured problem-solving with hands-on full-stack development experience across user interfaces, backend logic, and data workflows.',
       'Through internship exposure and active participation in IEEE activities, I continue to refine my engineering discipline, collaborate in technical environments, and deepen my interest in building dependable, real-world software.',
     ],
     pillars: [
@@ -95,10 +94,7 @@ export const portfolioData = {
   },
 
   education: {
-    index: '02',
     heading: 'Education',
-    description:
-      'Formal grounding in Computer Science and Engineering following strong academic performance in secondary and higher secondary studies.',
     entries: [
       {
         id: 'ssit',
@@ -132,9 +128,8 @@ export const portfolioData = {
   },
 
   experience: {
-    index: '03',
     heading: 'Experience',
-    subtitle: 'Internship',
+    subtitle: 'Internships',
     entries: [
       {
         id: 'solidpro',
@@ -188,11 +183,7 @@ export const portfolioData = {
   },
 
   projectsSection: {
-    index: '04',
-    eyebrow: 'Projects',
-    title: 'Selected software & full-stack builds.',
-    description:
-      'Select a project card to inspect full architectural details, contributions, and links.',
+    heading: 'Projects',
     // Add your real `githubUrl` and `liveUrl` values when ready.
     // Leave empty ('') to display a disabled "Coming Soon" button.
     // Optionally set `thumbnail: { src: '/images/project.png', alt: '...' }`.
@@ -217,11 +208,12 @@ export const portfolioData = {
           'Implemented duplicate-voting prevention.',
           'Deployed using Render.',
         ],
-        githubUrl: '',
-        liveUrl: '',
+        githubUrl: 'https://github.com/G-MADHUMITHA20/LivePoll',
+        liveUrl: 'https://live-poll-hazel.vercel.app',
         thumbnail: null,
       },
       {
+
         id: 'fixit',
         index: '02',
         name: 'FixIt',
@@ -241,7 +233,7 @@ export const portfolioData = {
           'Integrated Gemma AI for duplicate complaint detection.',
           'Implemented automatic technician assignment based on issue type, availability and workload.',
         ],
-        githubUrl: '',
+        githubUrl: 'https://github.com/G-MADHUMITHA20/FixIT',
         liveUrl: '',
         thumbnail: null,
       },
@@ -249,7 +241,6 @@ export const portfolioData = {
   },
 
   skills: {
-    index: '05',
     heading: 'Technical Skills',
     categories: [
       {
@@ -307,7 +298,6 @@ export const portfolioData = {
   },
 
   achievementsSection: {
-    index: '06',
     heading: 'Certifications & Achievements',
     achievements: [
       {
@@ -344,7 +334,6 @@ export const portfolioData = {
   },
 
   activitiesSection: {
-    index: '07',
     heading: 'Extracurricular Activities',
     entries: [
       {
@@ -368,7 +357,6 @@ export const portfolioData = {
   },
 
   resumeSection: {
-    index: '08',
     heading: 'Resume',
     description:
       'Preview the full resume directly in the browser or download a PDF copy.',
@@ -378,7 +366,6 @@ export const portfolioData = {
   },
 
   contactSection: {
-    index: '09',
     heading: 'Contact',
     subtitle: "Let's Connect and Build Together",
     description:

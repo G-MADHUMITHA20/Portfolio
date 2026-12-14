@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
-import { Badge, Container, SectionHeader } from '@/components/ui';
+import { Badge, Container } from '@/components/ui';
 import { ProjectModal } from './ProjectModal';
 import './ProjectsSection.css';
 
@@ -33,14 +33,11 @@ export function ProjectsSection() {
       className="section projects-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={projectsSection.index}
-            eyebrow={projectsSection.eyebrow}
-            title={projectsSection.title}
-            description={projectsSection.description}
-          />
-        </div>
+        <header
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <h2 className="section-heading__title">{projectsSection.heading}</h2>
+        </header>
 
         <div className="projects-grid">
           {projectsSection.items.map((project, idx) => {
@@ -57,8 +54,11 @@ export function ProjectsSection() {
                 onClick={(event) => handleOpenProject(project, event.currentTarget)}
               >
                 <div className="project-card__top">
-                  <div className="project-card__meta">
-                    <span className="project-card__index">{project.index}</span>
+                  <div className="project-card__header-row">
+                    <div>
+                      <h3 className="project-card__title">{project.name}</h3>
+                      <p className="project-card__subtitle">{project.subtitle}</p>
+                    </div>
                     <span className="project-card__cue">
                       <span>View Details</span>
                       <ArrowUpRight
@@ -67,11 +67,6 @@ export function ProjectsSection() {
                         aria-hidden="true"
                       />
                     </span>
-                  </div>
-
-                  <div>
-                    <h3 className="project-card__title">{project.name}</h3>
-                    <p className="project-card__subtitle">{project.subtitle}</p>
                   </div>
 
                   <p className="project-card__description">

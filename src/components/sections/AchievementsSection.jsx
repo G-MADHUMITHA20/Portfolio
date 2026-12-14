@@ -18,9 +18,6 @@ export function AchievementsSection() {
         <header
           className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
         >
-          <span className="section-heading__index">
-            {achievementsSection.index}
-          </span>
           <h2 className="section-heading__title">
             {achievementsSection.heading}
           </h2>
@@ -34,9 +31,6 @@ export function AchievementsSection() {
               <span className="achievements-group__heading achievements-group__heading--accent">
                 <Trophy size={14} aria-hidden="true" />
                 <span>Achievements</span>
-              </span>
-              <span className="achievements-group__count">
-                0{achievementsSection.achievements.length}
               </span>
             </div>
 
@@ -72,9 +66,6 @@ export function AchievementsSection() {
               <span className="achievements-group__heading">
                 <BadgeCheck size={14} aria-hidden="true" />
                 <span>Certifications</span>
-              </span>
-              <span className="achievements-group__count">
-                0{achievementsSection.certifications.length}
               </span>
             </div>
 
