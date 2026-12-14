@@ -1,11 +1,16 @@
 import { ArrowRight, Download } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
+import { useResumeAvailability } from '@/hooks/useResumeAvailability';
+import { resolvePublicUrl } from '@/utils/pdfAvailability';
 import { Badge, Button, Container, Surface } from '@/components/ui';
 import './HeroSection.css';
 
 export function HeroSection() {
-  const { personal, profile, hero } = portfolioData;
+  const { personal, profile, hero, resumeSection } = portfolioData;
   const displayName = personal.name.trim();
+  const { status } = useResumeAvailability(resumeSection.fileUrl);
+  const isResumeAvailable = status === 'available';
+  const resolvedResumeUrl = resolvePublicUrl(resumeSection.fileUrl);
 
   const dossierRows = [
     { key: 'Institution', value: profile.institution },
@@ -55,8 +60,10 @@ export function HeroSection() {
             </Button>
             <Button
               as="a"
-              href={profile.resume.href}
-              download={profile.resume.download ? profile.resume.fileName : undefined}
+              href={isResumeAvailable ? resolvedResumeUrl : profile.resume.href}
+              download={
+                isResumeAvailable ? resumeSection.downloadFileName : undefined
+              }
               variant="secondary"
               size="lg"
               leftIcon={<Download size={16} />}

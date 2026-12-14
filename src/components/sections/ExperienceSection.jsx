@@ -3,6 +3,7 @@ import { Building2, Calendar, ExternalLink, FileText } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { useDocumentAvailability } from '@/hooks/useDocumentAvailability';
 import { useInView } from '@/hooks/useInView';
+import { resolvePublicUrl } from '@/utils/pdfAvailability';
 import { Badge, Button, Container, Surface } from '@/components/ui';
 import './ExperienceSection.css';
 
@@ -101,12 +102,13 @@ export function ExperienceSection() {
                           const isAvailable = Boolean(
                             documentAvailability[doc.url]
                           );
+                          const resolvedUrl = resolvePublicUrl(doc.url);
 
                           return isAvailable ? (
                             <Button
                               key={doc.id}
                               as="a"
-                              href={doc.url}
+                              href={resolvedUrl}
                               target="_blank"
                               rel="noreferrer"
                               variant="secondary"

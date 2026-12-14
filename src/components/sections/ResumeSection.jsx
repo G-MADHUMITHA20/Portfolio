@@ -3,6 +3,7 @@ import { Download, Eye } from 'lucide-react';
 import { portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
 import { useResumeAvailability } from '@/hooks/useResumeAvailability';
+import { resolvePublicUrl } from '@/utils/pdfAvailability';
 import { Button, Container, Surface } from '@/components/ui';
 import { ResumeModal } from './ResumeModal';
 import './ResumeSection.css';
@@ -14,6 +15,7 @@ export function ResumeSection() {
   const { status } = useResumeAvailability(resumeSection.fileUrl);
 
   const isAvailable = status === 'available';
+  const resolvedFileUrl = resolvePublicUrl(resumeSection.fileUrl);
 
   return (
     <section
@@ -50,7 +52,7 @@ export function ResumeSection() {
             {isAvailable ? (
               <Button
                 as="a"
-                href={resumeSection.fileUrl}
+                href={resolvedFileUrl}
                 download={resumeSection.downloadFileName}
                 variant="secondary"
                 size="lg"
@@ -75,7 +77,7 @@ export function ResumeSection() {
       <ResumeModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        fileUrl={resumeSection.fileUrl}
+        fileUrl={resolvedFileUrl}
         downloadFileName={resumeSection.downloadFileName}
       />
     </section>
