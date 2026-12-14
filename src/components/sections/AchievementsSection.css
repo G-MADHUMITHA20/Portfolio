@@ -1,0 +1,134 @@
+.achievements-section {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.achievements-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 900px) {
+  .achievements-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+}
+
+.achievements-group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.achievements-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.achievements-group__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+.achievements-group__heading--accent {
+  color: var(--color-accent);
+}
+
+.achievements-group__count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Awards / Achievements Cards */
+.award-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.award-card {
+  display: grid;
+  gap: var(--space-3);
+  border-left: 2px solid var(--color-accent);
+}
+
+.award-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.award-card__icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.award-card__title {
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.award-card__detail {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text-secondary);
+}
+
+/* Certifications Ledger */
+.cert-ledger {
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-elevated);
+  overflow: hidden;
+}
+
+.cert-row {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.cert-row:last-child {
+  border-bottom: 0;
+}
+
+.cert-row:hover {
+  background-color: var(--color-bg-surface);
+}
+
+.cert-row__issuer {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-muted);
+}
+
+.cert-row__icon {
+  color: var(--color-text-secondary);
+  flex-shrink: 0;
+}
+
+.cert-row__title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}

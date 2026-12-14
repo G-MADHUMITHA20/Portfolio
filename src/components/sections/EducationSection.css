@@ -1,0 +1,176 @@
+.edu-section {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.edu-timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-8);
+  padding-left: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .edu-timeline {
+    padding-left: var(--space-10);
+  }
+}
+
+.edu-timeline::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 5px;
+  width: 1px;
+  background-color: var(--color-border-subtle);
+}
+
+.edu-item {
+  position: relative;
+}
+
+.edu-item__node {
+  position: absolute;
+  left: calc(-1 * var(--space-6));
+  top: var(--space-6);
+  width: 11px;
+  height: 11px;
+  border-radius: var(--radius-xs);
+  border: 1.5px solid var(--color-border-strong);
+  background-color: var(--color-bg-primary);
+}
+
+@media (min-width: 768px) {
+  .edu-item__node {
+    left: calc(-1 * var(--space-10));
+  }
+}
+
+.edu-item__node--current {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+}
+
+.edu-card {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.edu-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.edu-card__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.edu-card__date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-secondary);
+}
+
+.edu-card__score-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-accent-border);
+  background-color: var(--color-accent-soft);
+}
+
+.edu-card__score-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.edu-card__score-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.edu-card__header {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.edu-card__institution {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+}
+
+.edu-card__credential {
+  font-size: var(--text-base);
+  color: var(--color-text-secondary);
+}
+
+.edu-milestones {
+  display: grid;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.edu-milestone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.edu-milestone:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.edu-milestone__left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.edu-milestone__title {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.edu-milestone__year {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-inset);
+}
+
+.edu-milestone__score {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+}

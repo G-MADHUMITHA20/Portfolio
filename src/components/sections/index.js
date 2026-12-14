@@ -1,0 +1,10 @@
+export { AboutSection } from './AboutSection';
+export { AchievementsSection } from './AchievementsSection';
+export { ActivitiesSection } from './ActivitiesSection';
+export { ContactSection } from './ContactSection';
+export { EducationSection } from './EducationSection';
+export { ExperienceSection } from './ExperienceSection';
+export { HeroSection } from './HeroSection';
+export { ProjectsSection } from './ProjectsSection';
+export { ResumeSection } from './ResumeSection';
+export { SkillsSection } from './SkillsSection';

@@ -1,0 +1,37 @@
+.ui-surface {
+  background-color: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.ui-surface--elevated {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-default);
+}
+
+.ui-surface--interactive:hover {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border-strong);
+}
+
+.ui-surface--pad-none {
+  padding: 0;
+}
+
+.ui-surface--pad-sm {
+  padding: var(--space-4);
+}
+
+.ui-surface--pad-md {
+  padding: var(--space-6);
+}
+
+.ui-surface--pad-lg {
+  padding: var(--space-8);
+}
+
