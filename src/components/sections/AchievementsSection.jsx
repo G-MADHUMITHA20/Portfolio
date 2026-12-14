@@ -1,11 +1,11 @@
 import { Award, BadgeCheck, Trophy } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
-import { Badge, Container, SectionHeader, Surface } from '@/components/ui';
+import { Badge, Container, Surface } from '@/components/ui';
 import './AchievementsSection.css';
 
 export function AchievementsSection() {
-  const { achievementsSection } = siteConfig;
+  const { achievementsSection } = portfolioData;
   const [sectionRef, isInView] = useInView();
 
   return (
@@ -15,14 +15,16 @@ export function AchievementsSection() {
       className="section achievements-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={achievementsSection.index}
-            eyebrow={achievementsSection.eyebrow}
-            title={achievementsSection.title}
-            description={achievementsSection.description}
-          />
-        </div>
+        <header
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <span className="section-heading__index">
+            {achievementsSection.index}
+          </span>
+          <h2 className="section-heading__title">
+            {achievementsSection.heading}
+          </h2>
+        </header>
 
         <div className="achievements-layout">
           <div

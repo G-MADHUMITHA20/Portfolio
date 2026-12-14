@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+import { checkPdfExists } from '@/utils/pdfAvailability';
 
 /**
- * Verifies whether a real PDF file exists at `url` (guarding against SPA HTML fallbacks).
+ * Verifies whether a real PDF file exists at `url`.
  * Returns status: 'checking' | 'available' | 'missing'
  */
 export function useResumeAvailability(url) {
@@ -21,42 +22,15 @@ export function useResumeAvailability(url) {
 
     const controller = new AbortController();
 
-    async function verifyPdf() {
-      try {
-        const response = await fetch(url, {
-          method: 'GET',
-          headers: { Range: 'bytes=0-4' },
-          cache: 'no-store',
-          signal: controller.signal,
-        });
-
-        if (!response.ok) {
-          setStatus('missing');
-          return;
-        }
-
-        const contentType = (response.headers.get('content-type') || '').toLowerCase();
-        if (contentType.includes('text/html')) {
-          setStatus('missing');
-          return;
-        }
-
-        const buffer = await response.arrayBuffer();
-        const header = new TextDecoder().decode(buffer.slice(0, 5));
-
-        if (header === '%PDF-' || contentType.includes('application/pdf')) {
-          setStatus('available');
-        } else {
+    checkPdfExists(url, controller.signal)
+      .then((exists) => {
+        setStatus(exists ? 'available' : 'missing');
+      })
+      .catch((err) => {
+        if (err?.name !== 'AbortError') {
           setStatus('missing');
         }
-      } catch (err) {
-        if (err.name !== 'AbortError') {
-          setStatus('missing');
-        }
-      }
-    }
-
-    verifyPdf();
+      });
 
     return () => controller.abort();
   }, [url, checkCount]);

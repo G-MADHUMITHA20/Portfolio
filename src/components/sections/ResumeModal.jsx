@@ -1,14 +1,18 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowLeft, ArrowUpRight, Download, X } from 'lucide-react';
 import { Button } from '@/components/ui';
 import './ResumeModal.css';
 
 export function ResumeModal({ isOpen, onClose, fileUrl, downloadFileName }) {
+  const closeButtonRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) return undefined;
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+
+    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -49,9 +53,8 @@ export function ResumeModal({ isOpen, onClose, fileUrl, downloadFileName }) {
               Back
             </Button>
             <h3 id="resume-modal-title" className="resume-modal__title">
-              Resume Preview
+              Resume
             </h3>
-            <span className="resume-modal__filename">{downloadFileName}</span>
           </div>
 
           <div className="resume-modal__actions">
@@ -74,35 +77,27 @@ export function ResumeModal({ isOpen, onClose, fileUrl, downloadFileName }) {
               size="sm"
               leftIcon={<Download size={14} />}
             >
-              Download
+              Download Resume
             </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="resume-modal__close"
               onClick={onClose}
               aria-label="Close resume preview"
-              leftIcon={<X size={15} />}
             >
-              Close
-            </Button>
+              <X size={16} />
+            </button>
           </div>
         </header>
 
         <div className="resume-modal__viewer">
           <iframe
             src={`${fileUrl}#view=FitH`}
-            title="Resume PDF Preview"
+            title="Resume Preview"
             className="resume-modal__frame"
           />
         </div>
-
-        <footer className="resume-modal__footer">
-          <span>Embedded PDF viewer ({fileUrl})</span>
-          <span>
-            On mobile browsers without inline PDF rendering, use Open in New Tab
-            or Download.
-          </span>
-        </footer>
       </div>
     </div>
   );

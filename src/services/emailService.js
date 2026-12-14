@@ -1,4 +1,5 @@
 import emailjs from '@emailjs/browser';
+import { portfolioData } from '@/data/portfolioData';
 
 const PLACEHOLDER_VALUES = new Set([
   '',
@@ -26,12 +27,19 @@ export async function sendContactEmail({
   subject,
   message,
   recipientName,
+  recipientEmail,
 }) {
   const { serviceId, templateId, publicKey, isConfigured } = getEmailConfig();
+  const resolvedRecipientName =
+    recipientName?.trim() || portfolioData.personal.name.trim() || 'Portfolio Owner';
+  const resolvedRecipientEmail =
+    recipientEmail?.trim() || portfolioData.personal.email.trim();
 
   if (!isConfigured) {
     throw new Error(
-      'Email delivery is not configured yet. Set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in .env.'
+      resolvedRecipientEmail
+        ? `Unable to send message right now. Please reach out directly at ${resolvedRecipientEmail}.`
+        : 'Unable to send message right now. Please try again later.'
     );
   }
 
@@ -41,7 +49,8 @@ export async function sendContactEmail({
     reply_to: email.trim(),
     subject: subject.trim(),
     message: message.trim(),
-    to_name: recipientName,
+    to_name: resolvedRecipientName,
+    to_email: resolvedRecipientEmail,
   };
 
   return emailjs.send(serviceId, templateId, templateParams, {

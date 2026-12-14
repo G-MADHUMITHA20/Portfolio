@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
 /**
- * Tracks which section ID is currently closest to the viewport reading zone.
+ * Tracks which section ID is currently active based on the sticky header height
+ * and each section's position in the viewport.
  */
 export function useActiveSection(sectionIds, defaultId = 'home') {
   const [activeId, setActiveId] = useState(defaultId);
@@ -18,21 +19,28 @@ export function useActiveSection(sectionIds, defaultId = 'home') {
       const elements = getElements();
       if (!elements.length) return;
 
-      const scrollPosition = window.scrollY;
-      const viewportBottom = scrollPosition + window.innerHeight;
+      if (window.scrollY <= 8) {
+        setActiveId(elements[0].id);
+        return;
+      }
+
+      const viewportBottom = window.scrollY + window.innerHeight;
       const documentHeight = document.documentElement.scrollHeight;
 
-      if (viewportBottom >= documentHeight - 24) {
+      if (viewportBottom >= documentHeight - 4) {
         setActiveId(elements[elements.length - 1].id);
         return;
       }
 
-      const offset = 130;
+      const header = document.querySelector('.site-header');
+      const headerHeight = header ? header.getBoundingClientRect().height : 68;
+      const readingLine = headerHeight + 48;
+
       let current = elements[0].id;
 
       for (const el of elements) {
         const top = el.getBoundingClientRect().top;
-        if (top <= offset) {
+        if (top <= readingLine) {
           current = el.id;
         }
       }

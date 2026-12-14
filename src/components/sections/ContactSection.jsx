@@ -1,24 +1,17 @@
 import { useRef, useState } from 'react';
 import {
   AlertCircle,
-  ArrowUpRight,
   CheckCircle2,
   Loader2,
   Mail,
+  MapPin,
   Phone,
   Send,
 } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { getSocialLinks, portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
-import { getEmailConfig, sendContactEmail } from '@/services/emailService';
-import {
-  Badge,
-  Button,
-  Container,
-  SectionHeader,
-  SocialIcon,
-  Surface,
-} from '@/components/ui';
+import { sendContactEmail } from '@/services/emailService';
+import { Button, Container, Surface } from '@/components/ui';
 import './ContactSection.css';
 
 const INITIAL_FORM = {
@@ -55,7 +48,7 @@ function validateForm(values) {
 }
 
 export function ContactSection() {
-  const { contactSection, profile, socialLinks } = siteConfig;
+  const { contactSection, personal } = portfolioData;
   const [sectionRef, isInView] = useInView();
 
   const [formValues, setFormValues] = useState(INITIAL_FORM);
@@ -64,9 +57,16 @@ export function ContactSection() {
   const [submitStatus, setSubmitStatus] = useState(null);
   const submitLockRef = useRef(false);
 
-  const { isConfigured } = getEmailConfig();
-  const phoneHref = `tel:${profile.phone.replace(/[^\d+]/g, '')}`;
-  const externalProfiles = socialLinks.filter((item) => item.id !== 'email');
+  const email = personal.email?.trim() || '';
+  const phone = personal.phone?.trim() || '';
+  const location = personal.location?.trim() || '';
+  const phoneHref = phone ? `tel:${phone.replace(/[^\d+]/g, '')}` : '';
+  const socialProfiles = getSocialLinks(personal).filter(
+    (item) => item.id === 'linkedin' || item.id === 'github'
+  );
+  const hasContactChannels = Boolean(
+    email || phone || location || socialProfiles.length > 0
+  );
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -102,7 +102,8 @@ export function ContactSection() {
     try {
       await sendContactEmail({
         ...formValues,
-        recipientName: profile.name,
+        recipientName: personal.name.trim(),
+        recipientEmail: email,
       });
       setFormValues(INITIAL_FORM);
       setErrors({});
@@ -115,7 +116,7 @@ export function ContactSection() {
         type: 'error',
         message:
           error?.message ||
-          'Failed to send message. Please check your EmailJS configuration or try again later.',
+          'Failed to send message. Please try again later.',
       });
     } finally {
       setIsSubmitting(false);
@@ -130,78 +131,85 @@ export function ContactSection() {
       className="section contact-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={contactSection.index}
-            eyebrow={contactSection.eyebrow}
-            title={contactSection.title}
-            description={contactSection.description}
-          />
-        </div>
+        <header
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <span className="section-heading__index">{contactSection.index}</span>
+          <h2 className="section-heading__title">{contactSection.heading}</h2>
+        </header>
 
         <div className="contact-layout">
           <div
             className={`contact-info reveal reveal--delay-1 ${isInView ? 'reveal--visible' : ''}`.trim()}
           >
             <div className="contact-info__intro">
-              <h3 className="contact-info__title">Direct Contact &amp; Profiles</h3>
-              <p className="contact-info__text">
-                Use any of the channels below or send a direct message using the
-                form. {contactSection.note}
-              </p>
+              <h3 className="contact-info__title">{contactSection.subtitle}</h3>
+              <p className="contact-info__text">{contactSection.description}</p>
             </div>
 
-            <div className="contact-channels">
-              <a
-                href={`mailto:${profile.email}`}
-                className="contact-channel"
-              >
-                <div className="contact-channel__left">
-                  <span className="contact-channel__icon" aria-hidden="true">
-                    <Mail size={16} />
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="contact-channel__label">Email</div>
-                    <div className="contact-channel__value">{profile.email}</div>
-                  </div>
-                </div>
-                <ArrowUpRight size={15} className="contact-channel__arrow" />
-              </a>
+            {hasContactChannels ? (
+              <div className="contact-channels">
+                {email ? (
+                  <a href={`mailto:${email}`} className="contact-channel">
+                    <div className="contact-channel__left">
+                      <span className="contact-channel__icon" aria-hidden="true">
+                        <Mail size={16} />
+                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="contact-channel__label">Email</div>
+                        <div className="contact-channel__value">{email}</div>
+                      </div>
+                    </div>
+                  </a>
+                ) : null}
 
-              <a href={phoneHref} className="contact-channel">
-                <div className="contact-channel__left">
-                  <span className="contact-channel__icon" aria-hidden="true">
-                    <Phone size={16} />
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div className="contact-channel__label">Phone</div>
-                    <div className="contact-channel__value">{profile.phone}</div>
-                  </div>
-                </div>
-                <ArrowUpRight size={15} className="contact-channel__arrow" />
-              </a>
+                {phone ? (
+                  <a href={phoneHref} className="contact-channel">
+                    <div className="contact-channel__left">
+                      <span className="contact-channel__icon" aria-hidden="true">
+                        <Phone size={16} />
+                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="contact-channel__label">Phone</div>
+                        <div className="contact-channel__value">{phone}</div>
+                      </div>
+                    </div>
+                  </a>
+                ) : null}
 
-              {externalProfiles.map((social) => (
-                <a
-                  key={social.id}
-                  href={social.href}
-                  target={social.external ? '_blank' : undefined}
-                  rel={social.external ? 'noreferrer' : undefined}
-                  className="contact-channel"
-                >
-                  <div className="contact-channel__left">
-                    <span className="contact-channel__icon" aria-hidden="true">
-                      <SocialIcon id={social.id} size={16} />
-                    </span>
+                {location ? (
+                  <div className="contact-channel">
+                    <div className="contact-channel__left">
+                      <span className="contact-channel__icon" aria-hidden="true">
+                        <MapPin size={16} />
+                      </span>
+                      <div style={{ minWidth: 0 }}>
+                        <div className="contact-channel__label">Location</div>
+                        <div className="contact-channel__value">{location}</div>
+                      </div>
+                    </div>
+                  </div>
+                ) : null}
+
+                {socialProfiles.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="contact-channel contact-channel--text"
+                  >
                     <div style={{ minWidth: 0 }}>
                       <div className="contact-channel__label">{social.label}</div>
                       <div className="contact-channel__value">{social.handle}</div>
                     </div>
-                  </div>
-                  <ArrowUpRight size={15} className="contact-channel__arrow" />
-                </a>
-              ))}
-            </div>
+                    <span className="contact-channel__link-label">
+                      {social.label}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            ) : null}
           </div>
 
           <Surface
@@ -211,27 +219,7 @@ export function ContactSection() {
           >
             <div className="contact-form-card__header">
               <h3 className="contact-form-card__title">Send a Message</h3>
-              <Badge variant={isConfigured ? 'status' : 'accent'} dot={isConfigured}>
-                {isConfigured ? 'EmailJS Connected' : 'Setup Required'}
-              </Badge>
             </div>
-
-            {!isConfigured ? (
-              <div className="contact-config-banner" role="note">
-                <AlertCircle
-                  size={16}
-                  style={{ color: 'var(--color-accent)', flexShrink: 0, marginTop: 2 }}
-                  aria-hidden="true"
-                />
-                <span>
-                  EmailJS is not configured yet. Add{' '}
-                  <code>VITE_EMAILJS_SERVICE_ID</code>,{' '}
-                  <code>VITE_EMAILJS_TEMPLATE_ID</code>, and{' '}
-                  <code>VITE_EMAILJS_PUBLIC_KEY</code> in <code>.env</code>{' '}
-                  (see <code>EMAILJS_SETUP.md</code>) before testing live delivery.
-                </span>
-              </div>
-            ) : null}
 
             <form className="contact-form" onSubmit={handleSubmit} noValidate>
               <div className="contact-form__row">
@@ -359,10 +347,6 @@ export function ContactSection() {
                 >
                   {isSubmitting ? 'Sending...' : 'Send Message'}
                 </Button>
-
-                <span className="contact-form__hint">
-                  Powered by EmailJS
-                </span>
               </div>
             </form>
           </Surface>

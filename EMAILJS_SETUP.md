@@ -29,7 +29,8 @@ In your EmailJS dashboard (**Email Templates → Create New Template**), use the
 - `{{reply_to}}` — Sender's email address (set as **Reply To** in the EmailJS template settings)
 - `{{subject}}` — Message subject
 - `{{message}}` — Message body
-- `{{to_name}}` — Your configured portfolio name (`siteConfig.profile.name`)
+- `{{to_name}}` — Your configured portfolio name (`portfolioData.personal.name`)
+- `{{to_email}}` — Your configured portfolio email (`portfolioData.personal.email`)
 
 ### Example EmailJS Template Body
 

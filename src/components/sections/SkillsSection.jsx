@@ -6,9 +6,9 @@ import {
   Users,
   Wrench,
 } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
-import { Container, SectionHeader } from '@/components/ui';
+import { Container } from '@/components/ui';
 import './SkillsSection.css';
 
 const CATEGORY_ICONS = {
@@ -21,7 +21,7 @@ const CATEGORY_ICONS = {
 };
 
 export function SkillsSection() {
-  const { skills } = siteConfig;
+  const { skills } = portfolioData;
   const [sectionRef, isInView] = useInView();
 
   return (
@@ -31,14 +31,12 @@ export function SkillsSection() {
       className="section skills-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={skills.index}
-            eyebrow={skills.eyebrow}
-            title={skills.title}
-            description={skills.description}
-          />
-        </div>
+        <header
+          className={`section-heading reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <span className="section-heading__index">{skills.index}</span>
+          <h2 className="section-heading__title">{skills.heading}</h2>
+        </header>
 
         <div
           className={`skills-matrix reveal reveal--delay-1 ${isInView ? 'reveal--visible' : ''}`.trim()}

@@ -1,11 +1,11 @@
 import { Calendar, GraduationCap } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { portfolioData } from '@/data/portfolioData';
 import { useInView } from '@/hooks/useInView';
-import { Badge, Container, SectionHeader, Surface } from '@/components/ui';
+import { Badge, Container, Surface } from '@/components/ui';
 import './EducationSection.css';
 
 export function EducationSection() {
-  const { education } = siteConfig;
+  const { education } = portfolioData;
   const [sectionRef, isInView] = useInView();
 
   return (
@@ -15,14 +15,15 @@ export function EducationSection() {
       className="section edu-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={education.index}
-            eyebrow={education.eyebrow}
-            title={education.title}
-            description={education.description}
-          />
-        </div>
+        <header
+          className={`edu-header reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <div className="edu-header__title-group">
+            <span className="edu-header__index">{education.index}</span>
+            <h2 className="edu-header__title">{education.heading}</h2>
+          </div>
+          <p className="edu-header__description">{education.description}</p>
+        </header>
 
         <div className="edu-timeline">
           {education.entries.map((entry, idx) => {

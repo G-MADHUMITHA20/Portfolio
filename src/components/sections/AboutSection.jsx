@@ -5,8 +5,8 @@ import {
   GraduationCap,
   Layers,
 } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
-import { Container, SectionHeader, SocialIcon } from '@/components/ui';
+import { getSocialLinks, portfolioData } from '@/data/portfolioData';
+import { Container, SocialIcon } from '@/components/ui';
 import './AboutSection.css';
 
 const PILLAR_ICONS = {
@@ -17,20 +17,24 @@ const PILLAR_ICONS = {
 };
 
 export function AboutSection() {
-  const { about, socialLinks } = siteConfig;
+  const { about, personal } = portfolioData;
+  const socialLinks = getSocialLinks(personal);
+  const displayName = personal.name.trim();
+  const leadStatement = displayName
+    ? `I am ${displayName}, ${about.leadStatementSuffix}`
+    : `I am ${about.leadStatementSuffix}`;
 
   return (
     <section id="about" className="section">
       <Container>
-        <SectionHeader
-          index={about.index}
-          eyebrow={about.eyebrow}
-          title={about.title}
-        />
+        <header className="about-header">
+          <span className="about-header__index">{about.index}</span>
+          <h2 className="about-header__title">{about.heading}</h2>
+        </header>
 
         <div className="about-layout">
           <div className="about-narrative">
-            <p className="about-lead">{about.leadStatement}</p>
+            <p className="about-lead">{leadStatement}</p>
 
             <div className="about-paragraphs">
               {about.paragraphs.map((text, idx) => (
@@ -40,37 +44,39 @@ export function AboutSection() {
               ))}
             </div>
 
-            <div className="about-connect">
-              <h3 className="about-connect__title">
-                Social &amp; Developer Profiles
-              </h3>
-              <div className="about-connect__grid">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.id}
-                    href={social.href}
-                    target={social.external ? '_blank' : undefined}
-                    rel={social.external ? 'noreferrer' : undefined}
-                    className="about-connect__link"
-                  >
-                    <div className="about-connect__left">
-                      <span className="about-connect__icon">
-                        <SocialIcon id={social.id} size={16} />
-                      </span>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="about-connect__label">
-                          {social.label}
-                        </div>
-                        <div className="about-connect__handle">
-                          {social.handle}
+            {socialLinks.length > 0 ? (
+              <div className="about-connect">
+                <h3 className="about-connect__title">
+                  Social &amp; Developer Profiles
+                </h3>
+                <div className="about-connect__grid">
+                  {socialLinks.map((social) => (
+                    <a
+                      key={social.id}
+                      href={social.href}
+                      target={social.external ? '_blank' : undefined}
+                      rel={social.external ? 'noreferrer' : undefined}
+                      className="about-connect__link"
+                    >
+                      <div className="about-connect__left">
+                        <span className="about-connect__icon">
+                          <SocialIcon id={social.id} size={16} />
+                        </span>
+                        <div style={{ minWidth: 0 }}>
+                          <div className="about-connect__label">
+                            {social.label}
+                          </div>
+                          <div className="about-connect__handle">
+                            {social.handle}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                    <ArrowUpRight size={15} className="about-connect__arrow" />
-                  </a>
-                ))}
+                      <ArrowUpRight size={15} className="about-connect__arrow" />
+                    </a>
+                  ))}
+                </div>
               </div>
-            </div>
+            ) : null}
           </div>
 
           <div className="about-pillars">

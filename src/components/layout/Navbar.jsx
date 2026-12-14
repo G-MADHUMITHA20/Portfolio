@@ -1,19 +1,45 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { portfolioData } from '@/data/portfolioData';
 import { useActiveSection } from '@/hooks/useActiveSection';
 import { Button, Container } from '@/components/ui';
 import './Navbar.css';
+
+function scrollToSection(href) {
+  const id = href.replace(/^#/, '');
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+
+  if (id === 'home') {
+    window.scrollTo({ top: 0, behavior });
+    window.history.replaceState(null, '', '#home');
+    return;
+  }
+
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  const scrollMarginTop =
+    parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+  const targetTop =
+    target.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
+
+  window.scrollTo({ top: Math.max(0, targetTop), behavior });
+  window.history.replaceState(null, '', `#${id}`);
+}
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   const sectionIds = useMemo(
-    () => siteConfig.navigation.map((item) => item.id),
+    () => portfolioData.navigation.map((item) => item.id),
     []
   );
   const activeSection = useActiveSection(sectionIds, 'home');
+  const brandLabel = portfolioData.personal.name.trim();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,8 +64,16 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
-  const handleNavClick = () => {
+  const handleNavClick = (event, href) => {
+    event.preventDefault();
+    const wasOpen = mobileOpen;
     setMobileOpen(false);
+
+    if (wasOpen) {
+      window.requestAnimationFrame(() => scrollToSection(href));
+    } else {
+      scrollToSection(href);
+    }
   };
 
   return (
@@ -47,15 +81,20 @@ export function Navbar() {
       className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`.trim()}
     >
       <Container className="site-header__inner">
-        <a href="#home" className="site-header__brand">
-          <span className="site-header__mark" aria-hidden="true">
-            {siteConfig.profile.initials}
-          </span>
-          <span className="site-header__name">{siteConfig.profile.name}</span>
+        <a
+          href="#home"
+          className="site-header__brand"
+          onClick={(event) => handleNavClick(event, '#home')}
+        >
+          {brandLabel ? (
+            <span className="site-header__name">{brandLabel}</span>
+          ) : (
+            <span className="sr-only">Home</span>
+          )}
         </a>
 
         <nav className="site-nav" aria-label="Primary navigation">
-          {siteConfig.navigation.map((item) => {
+          {portfolioData.navigation.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -63,6 +102,7 @@ export function Navbar() {
                 href={item.href}
                 aria-current={isActive ? 'page' : undefined}
                 className={`site-nav__link ${isActive ? 'site-nav__link--active' : ''}`.trim()}
+                onClick={(event) => handleNavClick(event, item.href)}
               >
                 {item.label}
               </a>
@@ -77,6 +117,7 @@ export function Navbar() {
             variant="primary"
             size="sm"
             rightIcon={<ArrowUpRight size={14} />}
+            onClick={(event) => handleNavClick(event, '#contact')}
           >
             Let&apos;s Connect
           </Button>
@@ -98,7 +139,7 @@ export function Navbar() {
         <div id="mobile-navigation" className="site-mobile-menu">
           <Container>
             <ul className="site-mobile-menu__list">
-              {siteConfig.navigation.map((item) => {
+              {portfolioData.navigation.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <li key={item.id}>
@@ -106,7 +147,7 @@ export function Navbar() {
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
                       className={`site-mobile-menu__link ${isActive ? 'site-mobile-menu__link--active' : ''}`.trim()}
-                      onClick={handleNavClick}
+                      onClick={(event) => handleNavClick(event, item.href)}
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight size={14} />
@@ -122,7 +163,7 @@ export function Navbar() {
                 variant="primary"
                 size="sm"
                 rightIcon={<ArrowUpRight size={14} />}
-                onClick={handleNavClick}
+                onClick={(event) => handleNavClick(event, '#contact')}
               >
                 Let&apos;s Connect
               </Button>

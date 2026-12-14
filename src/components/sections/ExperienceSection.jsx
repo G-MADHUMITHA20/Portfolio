@@ -1,12 +1,24 @@
-import { Building2, Calendar } from 'lucide-react';
-import { siteConfig } from '@/data/siteConfig';
+import { useMemo } from 'react';
+import { Building2, Calendar, ExternalLink, FileText } from 'lucide-react';
+import { portfolioData } from '@/data/portfolioData';
+import { useDocumentAvailability } from '@/hooks/useDocumentAvailability';
 import { useInView } from '@/hooks/useInView';
-import { Badge, Container, SectionHeader, Surface } from '@/components/ui';
+import { Badge, Button, Container, Surface } from '@/components/ui';
 import './ExperienceSection.css';
 
 export function ExperienceSection() {
-  const { experience } = siteConfig;
+  const { experience } = portfolioData;
   const [sectionRef, isInView] = useInView();
+
+  const documentUrls = useMemo(
+    () =>
+      experience.entries.flatMap((entry) =>
+        (entry.documents || []).map((doc) => doc.url)
+      ),
+    [experience.entries]
+  );
+
+  const documentAvailability = useDocumentAvailability(documentUrls);
 
   return (
     <section
@@ -15,14 +27,15 @@ export function ExperienceSection() {
       className="section exp-section"
     >
       <Container>
-        <div className={`reveal ${isInView ? 'reveal--visible' : ''}`.trim()}>
-          <SectionHeader
-            index={experience.index}
-            eyebrow={experience.eyebrow}
-            title={experience.title}
-            description={experience.description}
-          />
-        </div>
+        <header
+          className={`exp-header reveal ${isInView ? 'reveal--visible' : ''}`.trim()}
+        >
+          <div className="exp-header__title-group">
+            <span className="exp-header__index">{experience.index}</span>
+            <h2 className="exp-header__title">{experience.heading}</h2>
+          </div>
+          <span className="exp-header__subtitle">{experience.subtitle}</span>
+        </header>
 
         <div className="exp-timeline">
           {experience.entries.map((entry, idx) => {
@@ -43,15 +56,10 @@ export function ExperienceSection() {
                   className="exp-card"
                 >
                   <div className="exp-card__identity">
-                    <div className="exp-card__brand-row">
-                      <div className="exp-card__monogram" aria-hidden="true">
-                        {entry.monogram}
-                      </div>
-                      <span className="exp-card__duration">
-                        <Calendar size={13} aria-hidden="true" />
-                        <span>{entry.duration}</span>
-                      </span>
-                    </div>
+                    <span className="exp-card__duration">
+                      <Calendar size={13} aria-hidden="true" />
+                      <span>{entry.duration}</span>
+                    </span>
 
                     <div>
                       <h3 className="exp-card__role">{entry.role}</h3>
@@ -86,6 +94,42 @@ export function ExperienceSection() {
                         </li>
                       ))}
                     </ul>
+
+                    {entry.documents?.length ? (
+                      <div className="exp-card__documents">
+                        {entry.documents.map((doc) => {
+                          const isAvailable = Boolean(
+                            documentAvailability[doc.url]
+                          );
+
+                          return isAvailable ? (
+                            <Button
+                              key={doc.id}
+                              as="a"
+                              href={doc.url}
+                              target="_blank"
+                              rel="noreferrer"
+                              variant="secondary"
+                              size="sm"
+                              leftIcon={<FileText size={13} />}
+                              rightIcon={<ExternalLink size={12} />}
+                            >
+                              {doc.label}
+                            </Button>
+                          ) : (
+                            <Button
+                              key={doc.id}
+                              variant="secondary"
+                              size="sm"
+                              disabled
+                              leftIcon={<FileText size={13} />}
+                            >
+                              {doc.label}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                    ) : null}
                   </div>
                 </Surface>
               </article>

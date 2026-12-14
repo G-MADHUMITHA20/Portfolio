@@ -31,28 +31,8 @@
   }
 }
 
-.hero-eyebrow {
-  margin-top: var(--space-5);
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.hero-eyebrow__dot {
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-accent);
-  flex-shrink: 0;
-}
-
 .hero-title {
-  margin-top: var(--space-4);
+  margin-top: var(--space-6);
   font-size: var(--text-display);
   font-weight: 600;
   line-height: var(--leading-tight);
@@ -80,55 +60,7 @@
   gap: var(--space-3);
 }
 
-.hero-socials {
-  margin-top: var(--space-8);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border-subtle);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.hero-socials__label {
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wider);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
-.hero-socials__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.hero-social-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  height: 34px;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-bg-elevated);
-  font-size: var(--text-xs);
-  color: var(--color-text-secondary);
-  transition:
-    color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out),
-    background-color var(--duration-fast) var(--ease-out);
-}
-
-.hero-social-link:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-accent-border);
-  background-color: var(--color-bg-surface);
-}
-
-/* Right Editorial Identity Dossier */
+/* Right Editorial Profile Summary */
 .hero-dossier {
   overflow: hidden;
 }
@@ -143,38 +75,10 @@
   background-color: var(--color-bg-elevated);
 }
 
-.hero-dossier__identity {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.hero-dossier__monogram {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--color-accent-border);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-accent-soft);
-  font-family: var(--font-editorial);
-  font-size: 1.5rem;
-  font-style: italic;
-  color: var(--color-accent);
-  flex-shrink: 0;
-}
-
 .hero-dossier__name {
   font-size: var(--text-base);
   font-weight: 600;
   color: var(--color-text-primary);
-}
-
-.hero-dossier__sub {
-  margin-top: var(--space-1);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
 }
 
 .hero-dossier__tag {
