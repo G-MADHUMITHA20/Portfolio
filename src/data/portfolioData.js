@@ -18,7 +18,7 @@ export const portfolioData = {
   profile: {
     degree: 'B.E. Computer Science and Engineering',
     institution: 'Sri Sairam Institute of Technology',
-    role: 'Aspiring Full Stack Developer',
+    role: 'Full Stack Developer',
     focus: 'Software Development & Practical Web Applications',
     availability: 'Open to Software & Full Stack Opportunities',
     // To enable direct PDF download from Hero, set href: '/resume.pdf', download: true
@@ -280,6 +280,7 @@ export const portfolioData = {
           'Data Structures and Algorithms',
           'Object Oriented Programming',
           'Database Management Systems',
+          'Operating Systems',
         ],
       },
       {
