@@ -273,7 +273,7 @@ export const portfolioData = {
           'Designed a simple and responsive user interface for managing notes.',
         ],
         githubUrl: 'https://github.com/G-MADHUMITHA20/HTML-CSS-JAVASCRIPT/tree/main/PointIT',
-        liveUrl: '',
+        liveUrl: 'https://madzcode.neocities.org/PointIT/',
         thumbnail: null,
       },
     ],
